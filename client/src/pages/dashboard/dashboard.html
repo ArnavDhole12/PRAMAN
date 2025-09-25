@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard • Smart Student Hub</title>
+    <link rel="stylesheet" href="./dashboard.css" />
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <span class="logo" aria-hidden="true">🎓</span>
+            <span class="title">Smart Student Hub</span>
+        </div>
+        <nav class="header-actions">
+            <button id="btnDownloadPortfolio" class="btn btn-primary">Download Portfolio</button>
+            <button id="btnNewActivity" class="btn">New Activity</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="summary-grid" aria-labelledby="summary-heading">
+            <h2 id="summary-heading" class="sr-only">Student Summary</h2>
+            <article class="card">
+                <div class="card-title">GPA / Credits</div>
+                <div class="card-value"><span id="gpaValue">-</span> / <span id="creditsValue">-</span></div>
+            </article>
+            <article class="card">
+                <div class="card-title">Attendance</div>
+                <div class="card-value"><span id="attendanceValue">-</span>%</div>
+            </article>
+            <article class="card">
+                <div class="card-title">Verified Achievements</div>
+                <div class="card-value" id="verifiedCount">-</div>
+            </article>
+            <article class="card">
+                <div class="card-title">Pending Approvals</div>
+                <div class="card-value" id="pendingCount">-</div>
+            </article>
+        </section>
+
+        <section class="chart-panel" aria-labelledby="chart-heading">
+            <div class="panel-header">
+                <h2 id="chart-heading">Achievements by Category</h2>
+            </div>
+            <div class="panel-body">
+                <canvas id="activityChart" height="140" role="img" aria-label="Achievements by category chart"></canvas>
+                <div id="chartFallback" class="chart-fallback" hidden>
+                    <ul id="categoryList"></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="activities" aria-labelledby="recent-heading">
+            <div class="panel-header">
+                <h2 id="recent-heading">Recent Activities</h2>
+            </div>
+            <div id="activityList" class="activity-list" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <div id="uploadModal" class="modal" aria-hidden="true" aria-labelledby="uploadTitle" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="uploadTitle">Add New Activity</h3>
+                <button id="closeModal" class="icon-btn" aria-label="Close">✕</button>
+            </div>
+            <form id="uploadForm" class="modal-body">
+                <div class="field">
+                    <label for="activityTitle">Activity Title</label>
+                    <input type="text" id="activityTitle" name="title" required />
+                </div>
+                <div class="field">
+                    <label for="activityType">Type</label>
+                    <select id="activityType" name="type" required>
+                        <option value="conference">Conference</option>
+                        <option value="certification">Certification</option>
+                        <option value="club">Club</option>
+                        <option value="competition">Competition</option>
+                        <option value="leadership">Leadership</option>
+                        <option value="internship">Internship</option>
+                        <option value="service">Community Service</option>
+                        <option value="credit">Credit</option>
+                        <option value="attendance">Attendance</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="activityDate">Date</label>
+                    <input type="date" id="activityDate" name="date" required />
+                </div>
+                <div class="field">
+                    <label for="activityDescription">Description</label>
+                    <textarea id="activityDescription" name="description" rows="3"></textarea>
+                </div>
+                <div class="field">
+                    <label for="activityCredits">Credits</label>
+                    <input type="number" id="activityCredits" name="credits" min="0" step="0.5" />
+                </div>
+                <div class="field">
+                    <label for="activityFile">Proof File (PDF/Image)</label>
+                    <input type="file" id="activityFile" name="file" accept=".pdf,image/*" required />
+                </div>
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary" id="btnUploadSubmit">Upload Activity</button>
+                    <button type="button" class="btn" id="btnUploadCancel">Cancel</button>
+                </div>
+                <div id="uploadStatus" class="status" role="status" aria-live="polite"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./dashboard.js" type="module"></script>
+</body>
+</html>

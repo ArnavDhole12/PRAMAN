@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics & Reports • Smart Student Hub</title>
+    <link rel="stylesheet" href="./reports.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <span class="logo" aria-hidden="true">📊</span>
+            <span class="title">Analytics & Reports</span>
+        </div>
+        <nav class="header-actions">
+            <a class="btn" href="/pages/dashboard/dashboard.html">Back to Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="filters" aria-labelledby="filters-heading">
+            <h2 id="filters-heading" class="sr-only">Filters</h2>
+            <div class="filter-grid">
+                <div class="field">
+                    <label for="rDept">Department</label>
+                    <input id="rDept" type="text" placeholder="CSE, ECE" />
+                </div>
+                <div class="field">
+                    <label for="rYear">Year</label>
+                    <input id="rYear" type="text" placeholder="1,2,3,4" />
+                </div>
+                <div class="field">
+                    <label for="rFrom">From</label>
+                    <input id="rFrom" type="date" />
+                </div>
+                <div class="field">
+                    <label for="rTo">To</label>
+                    <input id="rTo" type="date" />
+                </div>
+                <div class="field actions">
+                    <button id="btnRun" class="btn btn-primary">Run</button>
+                    <button id="btnClear" class="btn">Clear</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="kpis">
+            <div class="kpi">
+                <div class="kpi-title">Total Students</div>
+                <div class="kpi-value" id="kpiStudents">-</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-title">Verified Achievements</div>
+                <div class="kpi-value" id="kpiVerified">-</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-title">Pending Approvals</div>
+                <div class="kpi-value" id="kpiPending">-</div>
+            </div>
+        </section>
+
+        <section class="charts">
+            <article class="card">
+                <div class="card-title">Achievements by Type</div>
+                <canvas id="chartByType" height="160" role="img" aria-label="Chart by type"></canvas>
+                <ul id="byTypeFallback" class="fallback" hidden></ul>
+            </article>
+            <article class="card">
+                <div class="card-title">Participation by Dept/Year</div>
+                <canvas id="chartParticipation" height="160" role="img" aria-label="Participation chart"></canvas>
+                <ul id="participationFallback" class="fallback" hidden></ul>
+            </article>
+        </section>
+
+        <section class="exports">
+            <button id="btnExportCSV" class="btn">Export CSV</button>
+            <button id="btnExportJSON" class="btn">Export JSON</button>
+            <button id="btnExportPDF" class="btn btn-primary">Export PDF (server)</button>
+        </section>
+    </main>
+
+    <script src="./reports.js" type="module"></script>
+</body>
+</html>
