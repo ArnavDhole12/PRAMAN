@@ -1,0 +1,801 @@
+
+<!-- HOME PAGE -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRAMĀN - Digital Portfolio Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-top {
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .login-btn {
+            padding: 12px 24px;
+            border: 2px solid #3182ce;
+            background: transparent;
+            color: #3182ce;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background: #3182ce;
+            color: white;
+        }
+
+        .register-btn {
+            padding: 12px 24px;
+            background: #319795;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .register-btn:hover {
+            background: #2c7a7b;
+            transform: translateY(-1px);
+        }
+
+        .navbar-bottom {
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f8fafc;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            color: #667eea;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -8px;
+            left: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #4a5568;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            color: #4a5568;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .mobile-menu a:hover {
+            background: #f8fafc;
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-bottom {
+                display: none;
+            }
+
+            .auth-buttons {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .navbar-top {
+                height: 60px;
+                border-bottom: none;
+            }
+
+            .mobile-menu a.auth-link {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                margin: 0.5rem 1rem;
+                border-radius: 8px;
+                text-align: center;
+            }
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 80vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem 0;
+            display: flex;
+            align-items: center;
+            margin-top: 120px;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            min-height: 500px;
+        }
+
+        .hero-text {
+            max-width: 500px;
+        }
+
+        .hero-headline {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-subheadline {
+            font-size: 1.2rem;
+            color: #4a5568;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-placeholder {
+            width: 400px;
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2d3748;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .card-icon {
+            font-size: 1.2rem;
+        }
+
+        .card-1 {
+            top: 20%;
+            right: -10%;
+            animation-delay: 0s;
+        }
+
+        .card-2 {
+            top: 60%;
+            left: -15%;
+            animation-delay: 2s;
+        }
+
+        .card-3 {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(1deg);
+            }
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 3rem;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .step-card {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: white;
+            color: #667eea;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .step-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .connector-line {
+            position: absolute;
+            top: 50%;
+            left: 33.33%;
+            width: 33.33%;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: translateY(-50%);
+            z-index: -1;
+        }
+
+        .connector-line::after {
+            content: '';
+            position: absolute;
+            right: -5px;
+            top: -3px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid #764ba2;
+            border-top: 4px solid transparent;
+            border-bottom: 4px solid transparent;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            padding: 5rem 0;
+            background: #f8fafc;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .institutions-section {
+            margin-bottom: 4rem;
+        }
+
+        .institutions-section .section-title {
+            color: #e53e3e;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .institutions-section .benefit-card {
+            border-left: 4px solid #e53e3e;
+        }
+
+        .students-section .section-title {
+            color: #38a169;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .students-section .benefit-card {
+            border-left: 4px solid #38a169;
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .institutions-section .benefit-icon {
+            background: rgba(229, 62, 62, 0.1);
+            color: #e53e3e;
+        }
+
+        .students-section .benefit-icon {
+            background: rgba(56, 161, 105, 0.1);
+            color: #38a169;
+        }
+
+        .benefit-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .benefit-description {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: auto;
+                padding: 1rem 0;
+                margin-top: 60px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .hero-headline {
+                font-size: 2.2rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero-subheadline {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero-cta {
+                padding: 0.9rem 1.8rem;
+                font-size: 1rem;
+            }
+
+            .image-placeholder {
+                width: 300px;
+                height: 225px;
+            }
+
+            .floating-card {
+                padding: 0.6rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .card-1 {
+                top: 15%;
+                right: -5%;
+            }
+
+            .card-2 {
+                top: 65%;
+                left: -10%;
+            }
+
+            .card-3 {
+                bottom: 15%;
+                right: 5%;
+            }
+
+            .steps-container {
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            .connector-line {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .benefit-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-top">
+            <a href="#" class="navbar-brand">
+                <div class="brand-icon">🛡️</div>
+                PRAMĀN
+            </a>
+            <div class="auth-buttons">
+                <a href="studentLogin.html" class="login-btn">Login</a>
+                <a href="#" class="register-btn">Register</a>
+            </div>
+            <div class="hamburger" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <div class="navbar-bottom">
+            <ul class="nav-links">
+                <li><a href="#institutions">For Institutions</a></li>
+                <li><a href="#students">For Students</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#institutions">For Institutions</a>
+            <a href="#students">For Students</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact Us</a>
+            <a href="studentLogin.html" class="auth-link">Login</a>
+            <a href="#" class="auth-link">Register</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-headline">Turn Your Achievements into Verified Opportunities.</h1>
+                    <p class="hero-subheadline">PRAMĀN is the official digital portfolio for college students, helping you showcase your verified skills to recruiters and universities worldwide.</p>
+                    <button class="hero-cta">Create Your Free Portfolio</button>
+                </div>
+                <div class="hero-image">
+                    <div class="image-placeholder">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23667eea'/%3E%3Cg fill='white'%3E%3Ccircle cx='200' cy='120' r='30'/%3E%3Crect x='160' y='160' width='80' height='8' rx='4'/%3E%3Crect x='140' y='180' width='120' height='6' rx='3'/%3E%3Crect x='150' y='200' width='100' height='6' rx='3'/%3E%3Cpath d='M170 240h60v40h-60z' fill='%23764ba2'/%3E%3C/g%3E%3C/svg%3E" alt="Student with laptop creating digital portfolio" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Achieve Verification in 3 Simple Steps</h2>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">☁️</div>
+                    <h3 class="step-title">Upload Achievements</h3>
+                    <p class="step-description">Students easily upload their certificates, project details, and co-curricular activities to their personal dashboard.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">🛡️</div>
+                    <h3 class="step-title">Institution Verifies</h3>
+                    <p class="step-description">Our partner institutions review each submission, adding a digital stamp of approval to authenticate every record.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">📋</div>
+                    <h3 class="step-title">Showcase Your Portfolio</h3>
+                    <p class="step-description">Share your complete, verified portfolio with recruiters, universities, and scholarship providers using a single, secure link.</p>
+                </div>
+                <div class="connector-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <!-- For Institutions -->
+            <div class="institutions-section">
+                <h2 class="section-title">Streamline, Showcase, and Succeed</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📋</div>
+                        <h3 class="benefit-title">One-Click Accreditation Reports</h3>
+                        <p class="benefit-description">Drastically reduce the administrative burden for NAAC and NIRF. Our platform aggregates all verified student data, allowing you to generate detailed reports in minutes, not months.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📈</div>
+                        <h3 class="benefit-title">Boost Your Placement Rates</h3>
+                        <p class="benefit-description">Empower your students with the tools they need to succeed in the job market. Showcase the incredible talent at your institution and attract top corporate recruiters.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">ℹ️</div>
+                        <h3 class="benefit-title">Create a Digital Ecosystem</h3>
+                        <p class="benefit-description">Replace scattered paper files with a single, secure, and permanent digital record for every student's achievements. Enhance transparency and enable data-driven decision-making for your faculty.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- For Students -->
+            <div class="students-section">
+                <h2 class="section-title">Build a Portfolio That Gets You Hired</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🎤</div>
+                        <h3 class="benefit-title">Build Your Verified Brand</h3>
+                        <p class="benefit-description">Go beyond a simple resume. Create a comprehensive, professional portfolio where every achievement is digitally authenticated by your college, giving you an undeniable edge.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">👥</div>
+                        <h3 class="benefit-title">Get Discovered by Recruiters</h3>
+                        <p class="benefit-description">Showcase your verified skills and experiences to top companies. Our platform helps you stand out for the best internships and placements by proving you have the skills they're looking for.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🔗</div>
+                        <h3 class="benefit-title">Simplify Your Applications</h3>
+                        <p class="benefit-description">Stop hunting for old certificates. Use a single, secure link to your PRAMĀN portfolio for all your higher education, scholarship, and grant applications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('active');
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const hamburger = document.querySelector('.hamburger');
+            
+            if (!mobileMenu.contains(e.target) && !hamburger.contains(e.target)) {
+                mobileMenu.classList.remove('active');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

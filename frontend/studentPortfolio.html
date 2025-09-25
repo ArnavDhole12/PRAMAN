@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahul Sharma - PRAMĀN Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-top {
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .portfolio-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .share-btn {
+            padding: 8px 16px;
+            background: #319795;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .share-btn:hover {
+            background: #2c7a7b;
+            transform: translateY(-1px);
+        }
+
+        .edit-btn {
+            padding: 8px 16px;
+            border: 2px solid #3182ce;
+            background: transparent;
+            color: #3182ce;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .edit-btn:hover {
+            background: #3182ce;
+            color: white;
+        }
+
+        /* Hero Profile Section */
+        .profile-hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3rem 0;
+            color: white;
+        }
+
+        .profile-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .profile-content {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+        }
+
+        .profile-info h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info .degree {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info .college {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .verification-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .verification-badge .badge-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .verification-badge .badge-text {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .content-left {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .content-right {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Section Styles */
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .academic-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .project-icon {
+            background: linear-gradient(135deg, #319795 0%, #2c7a7b 100%);
+        }
+
+        .certification-icon {
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+        }
+
+        .extracurricular-icon {
+            background: linear-gradient(135deg, #d69e2e 0%, #b7791f 100%);
+        }
+
+        .internship-icon {
+            background: linear-gradient(135deg, #805ad5 0%, #6b46c1 100%);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        /* Achievement Cards */
+        .achievement-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .achievement-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .achievement-card.verified::before {
+            content: '✓';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #38a169;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .achievement-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .achievement-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-subtitle {
+            font-size: 0.9rem;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-date {
+            font-size: 0.8rem;
+            color: #718096;
+            background: #f7fafc;
+            padding: 0.25rem 0.5rem;
+            border-radius: 5px;
+        }
+
+        .achievement-description {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .achievement-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: #edf2f7;
+            color: #4a5568;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .tag.tech {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+        }
+
+        .tag.leadership {
+            background: rgba(229, 62, 62, 0.1);
+            color: #e53e3e;
+        }
+
+        .tag.creative {
+            background: rgba(214, 158, 46, 0.1);
+            color: #d69e2e;
+        }
+
+        /* Sidebar Styles */
+        .skills-section {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .skills-category {
+            margin-bottom: 2rem;
+        }
+
+        .skills-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .skills-category h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .contact-section .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: #4a5568;
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Academic Performance */
+        .grade-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: #f7fafc;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .grade-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .grade-value {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 1.5rem;
+            }
+
+            .profile-stats {
+                justify-content: center;
+                gap: 1.5rem;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+                padding: 2rem 1rem;
+                gap: 2rem;
+            }
+
+            .profile-info h1 {
+                font-size: 2rem;
+            }
+
+            .achievement-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-top">
+            <a href="#" class="navbar-brand">
+                <div class="brand-icon">🛡</div>
+                PRAMĀN
+            </a>
+            <div class="portfolio-actions">
+                <button class="share-btn" onclick="sharePortfolio()">Share Portfolio</button>
+                <button class="edit-btn">Edit Profile</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Hero Section -->
+    <section class="profile-hero">
+        <div class="profile-container">
+            <div class="profile-content">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%23e2e8f0'/%3E%3Ccircle cx='60' cy='45' r='20' fill='%234a5568'/%3E%3Cpath d='M60 70c-15 0-25 10-25 20v10h50v-10c0-10-10-20-25-20z' fill='%234a5568'/%3E%3C/svg%3E" alt="Rahul Sharma" class="profile-image">
+                
+                <div class="profile-info">
+                    <h1>Rahul Sharma</h1>
+                    <div class="degree">B.Tech Computer Science Engineering</div>
+                    <div class="college">Indian Institute of Technology, Mumbai</div>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">23</span>
+                            <span class="stat-label">Achievements</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">8.7</span>
+                            <span class="stat-label">CGPA</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Projects</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="verification-badge">
+                    <span class="badge-icon">🛡</span>
+                    <div class="badge-text">Verified by<br>IIT Mumbai</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="content-left">
+            <!-- Academic Achievements -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon academic-icon">🎓</div>
+                    <h2 class="section-title">Academic Achievements</h2>
+                </div>
+                <div class="achievement-grid">
+                    <div class="achievement-card verified">
+                        <div class="achievement-header">
+                            <div>
+                                <div class="achievement-title">Dean's List Recognition</div>
+                                <div class="achievement-subtitle">Semester 6, 2024</div>
+                            </div>
+                            <div class="achievement-date">May 2024</div>
+                        </div>
+                        <div class="achievement-description">
+                            Awarded for maintaining a CGPA above 9.0 and demonstrating exceptional academic performance in core computer science subjects.
+                        </div>
+                        <div class="achievement-tags">
+                            <span class="tag">Academic Excellence</span>
+                            <span class="tag">Top 5%</span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-card verified">
+                        <div class="achievement-header">
+                            <div>
+                                <div class="achievement-title">Research Paper Publication</div>
+                                <div class="achievement-subtitle">IEEE Conference on Machine Learning</div>
+                            </div>
+                            <div class="achievement-date">March 2024</div>
+                        </div>
+                        <div class="achievement-description">
+                            Co-authored research paper on "Optimizing Neural Networks for Edge Computing" accepted at IEEE ICML 2024.
+                        </div>
+                        <div class="achievement-tags">
+                            <span class="tag tech">Machine Learning</span>
+                            <span class="tag tech">Research</span>
+                            <span class="tag">Publication</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Project Portfolio -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon project-icon">💻</div>
+                    <h2 class="section-title">Projects</h2>
+                </div>
+                <div class="achievement-grid">
+                    <div class="achievement-card verified">
+                        <div class="achievement-header">
+                            <div>
+                                <div class="achievement-title">Smart Campus IoT System</div>
+                                <div class="achievement-subtitle">Final Year Project</div>
+                            </div>
+                            <div class="achievement-date">Jan 2024 - Present</div>
+                        </div>
+                        <div class="achievement-description">
+                            Developed an IoT-based system for campus resource management using sensor networks, real-time data processing, and predictive analytics.
+                        </div>
+                        <div class="achievement-tags">
+                            <span class="tag tech">IoT</span>
+                            <span class="tag tech">Python</span>
+                            <span class="tag tech">MongoDB</span>
+                            <span class="tag tech">React</span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-card verified">
+                        <div class="achievement-header">
+                            <div>
+                                <div class="achievement-title">E-Commerce Platform</div>
+                                <div class="achievement-subtitle">Web Development</div>
+                            </div>
+                            <div class="achievement-date">Sept 2023</div>
+                        </div>
+                        <div class="achievement-description">
+                            Built a full-stack e-commerce platform with payment integration, inventory management, and admin dashboard.
+                        </div>
+                        <div class="achievement-tags">
+                            <span class="tag tech">MERN Stack</span>
+                            <span class="tag tech">Stripe API</span>
+                            <span class="tag tech">AWS</span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-card verified">
+                        <div class="achievement-header">
+                            <div>
+                                <div class="achievement-title">Mobile Health Tracker</div>
+                                <div class="achievement-subtitle">Android Development</div>
+                            </div>
+                            <div class="achievement-date">June 2023</div>
+                        </div>
+                        <div class="achievement-description">
+                            Created a comprehensive health tracking mobile application with fitness monitoring, meal planning, and health analytics.
+                        </div>
+                        <div class="achievement-tags">
+                            <span class="tag tech">Android</span>
+                            <span class="tag tech">Java</span>
+                            <span class="tag tech">Firebase</span>
+                            <span class="tag tech">SQLite</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certifications -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon certification-icon">📜</div>
+                    <h2 class="section-title">Certifications</h2>
+                </div>
+                <div class="achievement-grid">
+                    <div class="achievement-card verified">
+                        <div class="achievement-header">
+                            <div>
+                                <div class="achievement-title">AWS Solutions Architect Associate</div>
+                                <div class="achievement-subtitle">Amazon Web Services</div>
+                            </div>
+                            <div class="achievement-date">Feb 2024</div>
+                        </div>
+                        <div class="achievement-description">
+                            Demonstrated expertise in designing distributed systems on AWS platform with focus on scalability, reliability, and cost optimization.
+                        </div>
+                        <div class="achievement-tags">
+                            <span class="tag tech">AWS</span>
+                            <span class="tag tech">Cloud Computing</span>
+                            <span class="tag">Professional</span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-card verified">
+                        <div class="achievement-header">
+                            <div>
+                                <div class="achievement-title">Google Data Analytics Certificate</div>
+                                <div class="achievement-subtitle">Coursera</div>
+                            </div>
+                            <div class="achievement-date">Dec 2023</div>
+                        </div>
+                        <div class="achievement-description">
+                            Completed comprehensive data analytics program covering data cleaning, analysis, and visualization using industry-standard tools.
+                        </div>
+                        <div class="achievement-tags">
+                            <span class="tag tech">Data Analytics</span>
+                            <span class="tag tech">SQL</span>
+                            <span class="tag tech">Tableau</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Extracurricular Activities -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon extracurricular-icon">🏆</div>
+                    <h2 class="section-title">Extracurricular Activities</h2>
+                </div>
+                <div class="achievement-grid">
+                    <div class="achievement-card verified">
+                        <div class="achievement-header">
+                            <div>
+                                <div class="achievement-title">Coding Club President</div>
+                                <div class="achievement-subtitle">IIT Mumbai</div>
+                            </div>
+                            <div class="achievement-date">Aug 2023 - Present</div>
+                        </div>
+                        <div class="achievement-description">
+                            Leading a team of 50+ members, organizing hackathons, workshops, and competitive programming contests.
+                        </div>
+                        <div class="achievement-tags">
+                            <span class="tag leadership">Leadership</span>
+                            <span class="tag">Event Management</span>
+                            <span class="tag tech">Programming</span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-card verified">
+                        <div class="achievement-header">
+                            <div>
+                                <div class="achievement-title">Inter-College Hackathon Winner</div>
+                                <div class="achievement-subtitle">TechFest 2024</div>
+                            </div>
+                            <div class="achievement-date">Jan 2024</div>
+                        </div>
+                        <div class="achievement-description">
+                            Won first place in 48-hour hackathon with 200+ participants by developing an AI-powered sustainability solution.
+                        </div>
+                        <div class="achievement-tags">
+                            <span class="tag creative">Innovation</span>
+                            <span class="tag tech">AI/ML</span>
+                            <span class="tag">Team Work</span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-card verified">
+                        <div class="achievement-header">
+                            <div>
+                                <div class="achievement-title">Volunteer Coordinator</div>
+                                <div class="achievement-subtitle">NSS Unit, IIT Mumbai</div>
+                            </div>
+                            <div class="achievement-date">July 2022 - July 2023</div>
+                        </div>
+                        <div class="achievement-description">
+                            Coordinated community service activities, managed volunteer teams, and organized digital literacy programs for rural communities.
+                        </div>
+                        <div class="achievement-tags">
+                            <span class="tag leadership">Community Service</span>
+                            <span class="tag">Social Impact</span>
+                            <span class="tag leadership">Coordination</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Internships -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon internship-icon">💼</div>
+                    <h2 class="section-title">Internships & Work Experience</h2>
+                </div>
+                <div class="achievement-grid">
+                    <div class="achievement-card verified">
+                        <div class="achievement-header">
+                            <div>
+                                <div class="achievement-title">Software Development Intern</div>
+                                <div class="achievement-subtitle">Microsoft India</div>
+                            </div>
+                            <div class="achievement-date">May 2024 - July 2024</div>
+                        </div>
+                        <div class="achievement-description">
+                            Worked on Azure DevOps team, developed automated testing frameworks and improved CI/CD pipeline efficiency by 30%.
+                        </div>
+                        <div class="achievement-tags">
+                            <span class="tag tech">C#</span>
+                            <span class="tag tech">Azure</span>
+                            <span class="tag tech">DevOps</span>
+                            <span class="tag">Professional</span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-card verified">
+                        <div class="achievement-header">
+                            <div>
+                                <div class="achievement-title">Research Intern</div>
+                                <div class="achievement-subtitle">Indian Space Research Organisation</div>
+                            </div>
+                            <div class="achievement-date">Dec 2023 - Jan 2024</div>
+                        </div>
+                        <div class="achievement-description">
+                            Contributed to satellite data processing algorithms and developed visualization tools for geospatial analysis.
+                        </div>
+                        <div class="achievement-tags">
+                            <span class="tag tech">Python</span>
+                            <span class="tag tech">Data Science</span>
+                            <span class="tag">Government</span>
+                            <span class="tag tech">Research</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="content-right">
+            <!-- Contact Information -->
+            <section class="section contact-section">
+                <div class="section-header">
+                    <div class="section-icon academic-icon">📞</div>
+                    <h2 class="section-title">Contact</h2>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <span>rahul.sharma@iitb.ac.in</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📱</span>
+                    <span>+91 98765 43210</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🔗</span>
+                    <span>linkedin.com/in/rahulsharma</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🐙</span>
+                    <span>github.com/rahulsharma</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <span>Mumbai, Maharashtra</span>
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section class="skills-section">
+                <div class="section-header">
+                    <div class="section-icon project-icon">⚡</div>
+                    <h2 class="section-title">Skills</h2>
+                </div>
+                
+                <div class="skills-category">
+                    <h3>Programming Languages</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">C#</span>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <h3>Frameworks & Technologies</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">TensorFlow</span>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <h3>Tools & Platforms</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Academic Performance -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon academic-icon">📊</div>
+                    <h2 class="section-title">Academic Performance</h2>
+                </div>
+                <div class="grade-item">
+                    <span>Current CGPA</span>
+                    <span class="grade-value">8.7/10.0</span>
+                </div>
+                <div class="grade-item">
+                    <span>12th Grade (CBSE)</span>
+                    <span class="grade-value">94.2%</span>
+                </div>
+                <div class="grade-item">
+                    <span>JEE Advanced Rank</span>
+                    <span class="grade-value">AIR 1,247</span>
+                </div>
+                <div class="grade-item">
+                    <span>GRE Score</span>
+                    <span class="grade-value">325/340</span>
+                </div>
+            </section>
+
+            <!-- Awards & Recognition -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon certification-icon">🏅</div>
+                    <h2 class="section-title">Awards & Recognition</h2>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-title">Merit Scholarship</div>
+                    <div class="achievement-subtitle">IIT Mumbai - 2023, 2024</div>
+                    <div class="achievement-description">
+                        Awarded merit-based scholarship for exceptional academic performance.
+                    </div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-title">Best Student Award</div>
+                    <div class="achievement-subtitle">Computer Science Dept. - 2024</div>
+                    <div class="achievement-description">
+                        Recognized for overall excellence in academics and extracurricular activities.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Languages -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon extracurricular-icon">🌍</div>
+                    <h2 class="section-title">Languages</h2>
+                </div>
+                <div class="skills-list">
+                    <span class="skill-tag">English (Native)</span>
+                    <span class="skill-tag">Hindi (Native)</span>
+                    <span class="skill-tag">Marathi (Fluent)</span>
+                    <span class="skill-tag">German (Basic)</span>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        function sharePortfolio() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Rahul Sharma - PRAMĀN Portfolio',
+                    text: 'Check out my verified digital portfolio on PRAMĀN',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                const portfolioUrl = window.location.href;
+                navigator.clipboard.writeText(portfolioUrl).then(() => {
+                    alert('Portfolio link copied to clipboard!');
+                }).catch(() => {
+                    // Fallback if clipboard API is not available
+                    const textArea = document.createElement('textarea');
+                    textArea.value = portfolioUrl;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    alert('Portfolio link copied to clipboard!');
+                });
+            }
+        }
+
+        // Add hover effects to achievement cards
+        document.querySelectorAll('.achievement-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Add click-to-expand functionality for achievement descriptions
+        document.querySelectorAll('.achievement-description').forEach(desc => {
+            if (desc.scrollHeight > desc.clientHeight) {
+                desc.style.cursor = 'pointer';
+                desc.title = 'Click to expand';
+                
+                desc.addEventListener('click', function() {
+                    if (this.style.maxHeight) {
+                        this.style.maxHeight = null;
+                        this.style.overflow = 'hidden';
+                    } else {
+                        this.style.maxHeight = this.scrollHeight + 'px';
+                        this.style.overflow = 'visible';
+                    }
+                });
+            }
+        });
+
+        // Smooth scroll to sections when clicking on internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loading animation for achievement cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.achievement-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // Add verification badge animation
+        document.querySelectorAll('.achievement-card.verified::before').forEach(badge => {
+            badge.addEventListener('animationend', function() {
+                this.style.animation = 'pulse 2s infinite';
+            });
+        });
+    </script>
+
+    <style>
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Additional hover effects */
+        .skill-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .contact-item:hover {
+            color: #667eea;
+            transform: translateX(5px);
+            transition: all 0.3s ease;
+        }
+
+        .verification-badge:hover {
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+        }
+
+        /* Print styles */
+        @media print {
+            .navbar, .portfolio-actions {
+                display: none;
+            }
+            
+            .profile-hero {
+                margin-top: 0;
+            }
+            
+            .achievement-card {
+                break-inside: avoid;
+                margin-bottom: 1rem;
+            }
+            
+            .main-content {
+                display: block;
+            }
+            
+            .content-right {
+                margin-top: 2rem;
+            }
+        }
+    </style>
+</body>
+</html>
